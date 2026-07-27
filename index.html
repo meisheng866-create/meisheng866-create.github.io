@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="张三，某某公司 CEO。15 年制造业经验，2 家公司创始人。"
+    />
+    <meta name="theme-color" content="#f4f4f6" />
+    <meta property="og:title" content="张三｜个人电子名片" />
+    <meta
+      property="og:description"
+      content="某某公司 CEO｜15 年制造业经验，2 家公司创始人"
+    />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:url"
+      content="https://meisheng866-create.github.io/"
+    />
+    <meta
+      property="og:image"
+      content="https://meisheng866-create.github.io/zhang-san-portrait.webp"
+    />
+    <title>张三｜个人电子名片</title>
+    <script>
+      (() => {
+        const saved = localStorage.getItem("business-card-theme");
+        const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : systemDark
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f4f4f6;
+        --surface: rgba(255, 255, 255, 0.74);
+        --surface-solid: #fff;
+        --text: #111114;
+        --muted: #6e6e73;
+        --subtle: #8a8a91;
+        --line: rgba(17, 17, 20, 0.09);
+        --line-strong: rgba(17, 17, 20, 0.15);
+        --accent: #185ee9;
+        --accent-soft: rgba(24, 94, 233, 0.1);
+        --shadow: 0 28px 90px rgba(37, 43, 55, 0.12);
+        --card-shadow: 0 12px 36px rgba(37, 43, 55, 0.08);
+        --portrait-bg: #d7dbe2;
+        --focus: #0a67e8;
+        color-scheme: light;
+      }
+
+      html[data-theme="dark"] {
+        --bg: #08090b;
+        --surface: rgba(24, 25, 29, 0.74);
+        --surface-solid: #17181c;
+        --text: #f5f5f7;
+        --muted: #aaaab0;
+        --subtle: #85858d;
+        --line: rgba(255, 255, 255, 0.1);
+        --line-strong: rgba(255, 255, 255, 0.17);
+        --accent: #67a6ff;
+        --accent-soft: rgba(103, 166, 255, 0.12);
+        --shadow: 0 32px 100px rgba(0, 0, 0, 0.42);
+        --card-shadow: 0 14px 42px rgba(0, 0, 0, 0.25);
+        --portrait-bg: #242830;
+        --focus: #7eb4ff;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Helvetica Neue", Arial, sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 320ms ease,
+          color 320ms ease;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-shell {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        padding: 0 clamp(20px, 5vw, 80px);
+      }
+
+      .ambient {
+        position: absolute;
+        z-index: 0;
+        border-radius: 999px;
+        pointer-events: none;
+        opacity: 0.72;
+      }
+
+      .ambient-one {
+        top: -220px;
+        right: -100px;
+        width: 560px;
+        height: 560px;
+        background: radial-gradient(
+          circle,
+          rgba(87, 141, 255, 0.2),
+          transparent 67%
+        );
+      }
+
+      .ambient-two {
+        bottom: -280px;
+        left: -170px;
+        width: 620px;
+        height: 620px;
+        background: radial-gradient(
+          circle,
+          rgba(210, 160, 102, 0.14),
+          transparent 66%
+        );
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: min(1180px, 100%);
+        height: 92px;
+        margin: 0 auto;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 48px;
+      }
+
+      .wordmark > span {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 11px;
+        font-weight: 750;
+        transition:
+          background-color 320ms ease,
+          color 320ms ease;
+      }
+
+      .wordmark strong {
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: 0.04em;
+      }
+
+      .theme-switcher {
+        display: flex;
+        gap: 3px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+
+      .theme-switcher button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 220ms ease,
+          box-shadow 220ms ease,
+          color 220ms ease;
+      }
+
+      .theme-switcher button.active {
+        background: var(--surface-solid);
+        color: var(--text);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(320px, 0.88fr) minmax(360px, 1.12fr);
+        gap: clamp(62px, 8vw, 120px);
+        align-items: center;
+        width: min(1120px, 100%);
+        min-height: calc(100vh - 168px);
+        margin: 0 auto;
+        padding: 54px 0 76px;
+      }
+
+      .portrait-column {
+        position: relative;
+        animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .portrait-frame {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        aspect-ratio: 0.88;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: clamp(30px, 4vw, 48px);
+        background: var(--portrait-bg);
+        box-shadow: var(--shadow);
+        isolation: isolate;
+      }
+
+      .portrait-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+        transform: scale(1.02);
+      }
+
+      .portrait-glow {
+        position: absolute;
+        z-index: 1;
+        right: -18%;
+        bottom: -15%;
+        width: 64%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(94, 143, 255, 0.2);
+        filter: blur(46px);
+        pointer-events: none;
+      }
+
+      .portrait-caption {
+        position: absolute;
+        z-index: 2;
+        bottom: 18px;
+        left: 18px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        background: rgba(18, 21, 27, 0.64);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #66e18d;
+        box-shadow: 0 0 0 5px rgba(102, 225, 141, 0.14);
+      }
+
+      .portrait-note {
+        margin: 19px 0 0;
+        color: var(--subtle);
+        font-size: 12px;
+        text-align: center;
+        letter-spacing: 0.2em;
+      }
+
+      .profile-column {
+        animation: fade-up 800ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .eyebrow {
+        margin: 0 0 24px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.2em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(64px, 8vw, 108px);
+        font-weight: 720;
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+      }
+
+      .role {
+        margin: 24px 0 0;
+        font-size: clamp(20px, 2.4vw, 30px);
+        font-weight: 520;
+        letter-spacing: -0.035em;
+      }
+
+      .intro {
+        max-width: 590px;
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: clamp(16px, 1.6vw, 19px);
+        line-height: 1.82;
+        letter-spacing: 0.01em;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 40px;
+      }
+
+      .contact-card {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        width: 100%;
+        min-height: 74px;
+        padding: 11px 15px 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--text);
+        text-align: left;
+        box-shadow: var(--card-shadow);
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        transition:
+          transform 200ms ease,
+          border-color 200ms ease,
+          background-color 320ms ease,
+          box-shadow 200ms ease;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+        box-shadow: 0 16px 45px rgba(37, 43, 55, 0.12);
+      }
+
+      .contact-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 13px;
+        font-size: 15px;
+        font-weight: 750;
+      }
+
+      .wechat-icon {
+        background: rgba(28, 188, 99, 0.12);
+        color: #16a45c;
+      }
+
+      .mail-icon {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .contact-content {
+        display: grid;
+        min-width: 0;
+        gap: 4px;
+      }
+
+      .contact-content small {
+        color: var(--subtle);
+        font-size: 9px;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+      }
+
+      .contact-content strong {
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 620;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .contact-action {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .signature {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 34px;
+        color: var(--subtle);
+      }
+
+      .signature p {
+        margin: 0;
+        font-family: "STKaiti", "KaiTi", serif;
+        font-size: 15px;
+        letter-spacing: 0.05em;
+      }
+
+      .signature-line {
+        width: 36px;
+        height: 1px;
+        background: var(--line-strong);
+      }
+
+      footer {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 26px 0 32px;
+        border-top: 1px solid var(--line);
+        color: var(--subtle);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 30;
+        right: 24px;
+        bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 17px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface-solid);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 620;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition:
+          opacity 220ms ease,
+          transform 220ms ease;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(270px, 0.82fr) minmax(330px, 1.18fr);
+          gap: 52px;
+          min-height: auto;
+          padding-top: 46px;
+        }
+
+        h1 {
+          font-size: clamp(58px, 9vw, 78px);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .site-shell {
+          padding: 0 18px;
+        }
+
+        .topbar {
+          height: 78px;
+        }
+
+        .wordmark strong {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 48px;
+          padding: 28px 0 64px;
+        }
+
+        .portrait-column {
+          width: min(100%, 500px);
+          margin: 0 auto;
+        }
+
+        .portrait-frame {
+          aspect-ratio: 1;
+          border-radius: 34px;
+        }
+
+        .portrait-note {
+          font-size: 10px;
+        }
+
+        .eyebrow {
+          margin-bottom: 19px;
+        }
+
+        h1 {
+          font-size: clamp(62px, 21vw, 88px);
+        }
+
+        .role {
+          margin-top: 19px;
+        }
+
+        .intro {
+          margin-top: 21px;
+          line-height: 1.72;
+        }
+
+        .contact-list {
+          margin-top: 32px;
+        }
+
+        footer {
+          gap: 16px;
+          align-items: flex-start;
+          padding-bottom: 25px;
+          flex-direction: column;
+        }
+
+        .toast {
+          right: 18px;
+          bottom: 18px;
+          left: 18px;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .theme-switcher button {
+          padding: 0 10px;
+          font-size: 11px;
+        }
+
+        .theme-switcher button span {
+          display: none;
+        }
+
+        .portrait-caption {
+          bottom: 13px;
+          left: 13px;
+        }
+
+        .contact-card {
+          grid-template-columns: 40px minmax(0, 1fr) auto;
+          gap: 10px;
+          padding-right: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="site-shell">
+      <div class="ambient ambient-one" aria-hidden="true"></div>
+      <div class="ambient ambient-two" aria-hidden="true"></div>
+
+      <nav class="topbar" aria-label="页面导航">
+        <a class="wordmark" href="#home" aria-label="张三的个人主页">
+          <span>ZS</span>
+          <strong>张三</strong>
+        </a>
+
+        <div class="theme-switcher" aria-label="主题设置">
+          <button
+            type="button"
+            data-theme-choice="light"
+            aria-label="切换为浅色主题"
+          >
+            <span aria-hidden="true">☀</span>
+            浅色
+          </button>
+          <button
+            type="button"
+            data-theme-choice="dark"
+            aria-label="切换为深色主题"
+          >
+            <span aria-hidden="true">●</span>
+            深色
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero" id="home" aria-labelledby="profile-name">
+        <div class="portrait-column">
+          <div class="portrait-frame">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <img
+              class="portrait-image"
+              src="./zhang-san-portrait.webp"
+              alt="张三的职业风格头像插画"
+              width="1254"
+              height="1254"
+            />
+            <div class="portrait-caption">
+              <span class="status-dot" aria-hidden="true"></span>
+              开放合作交流
+            </div>
+          </div>
+          <p class="portrait-note">制造业 · 创业者 · 长期主义者</p>
+        </div>
+
+        <div class="profile-column">
+          <p class="eyebrow">FOUNDER · INDUSTRIAL LEADER</p>
+          <h1 id="profile-name">张三</h1>
+          <p class="role">某某公司 CEO</p>
+          <p class="intro">
+            15 年制造业经验，2
+            家公司创始人。专注于把复杂的产业问题，转化为可持续增长的商业机会。
+          </p>
+
+          <div class="contact-list" aria-label="联系方式">
+            <button
+              type="button"
+              class="contact-card"
+              id="copy-wechat"
+              aria-label="复制微信号 zhangsan_ceo"
+            >
+              <span class="contact-icon wechat-icon" aria-hidden="true">微</span>
+              <span class="contact-content">
+                <small>WECHAT</small>
+                <strong>zhangsan_ceo</strong>
+              </span>
+              <span class="contact-action" id="copy-label">复制</span>
+            </button>
+
+            <a
+              class="contact-card"
+              href="mailto:zhangsan@example.com"
+              aria-label="发送邮件至 zhangsan@example.com"
+            >
+              <span class="contact-icon mail-icon" aria-hidden="true">@</span>
+              <span class="contact-content">
+                <small>EMAIL</small>
+                <strong>zhangsan@example.com</strong>
+              </span>
+              <span class="contact-action">写邮件</span>
+            </a>
+          </div>
+
+          <div class="signature" aria-label="个人理念">
+            <span class="signature-line" aria-hidden="true"></span>
+            <p>用长期视角，做有价值的事。</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2026 张三</p>
+        <p>Based in China · Connecting globally</p>
+      </footer>
+
+      <div class="toast" id="copy-toast" role="status" aria-live="polite">
+        <span aria-hidden="true">✓</span>
+        微信号已复制
+      </div>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function setTheme(theme, persist = true) {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        themeColor.content = theme === "dark" ? "#08090b" : "#f4f4f6";
+        themeButtons.forEach((button) => {
+          const active = button.dataset.themeChoice === theme;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        if (persist) localStorage.setItem("business-card-theme", theme);
+      }
+
+      setTheme(root.dataset.theme || "light", false);
+      themeButtons.forEach((button) => {
+        button.addEventListener("click", () =>
+          setTheme(button.dataset.themeChoice),
+        );
+      });
+
+      const copyButton = document.querySelector("#copy-wechat");
+      const copyLabel = document.querySelector("#copy-label");
+      const toast = document.querySelector("#copy-toast");
+      let toastTimer;
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("zhangsan_ceo");
+        } catch {
+          const input = document.createElement("textarea");
+          input.value = "zhangsan_ceo";
+          input.style.position = "fixed";
+          input.style.opacity = "0";
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand("copy");
+          input.remove();
+        }
+
+        copyLabel.textContent = "已复制";
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          copyLabel.textContent = "复制";
+          toast.classList.remove("visible");
+        }, 2200);
+      });
+    </script>
+  </body>
+</html>
